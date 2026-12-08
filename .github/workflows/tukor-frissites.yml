@@ -1,0 +1,44 @@
+# A tükör-oldal automatikus frissítése az alap oldalról (onefatemetal.com = Harcsa1969/onefate-web).
+# Félóránként lefut; kézzel is indítható az Actions fülön ("Run workflow").
+name: Tükör frissítése az onefatemetal.com-ról
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tukor-frissites
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tükör-tároló letöltése
+        uses: actions/checkout@v4
+      - name: Alap oldal letöltése
+        uses: actions/checkout@v4
+        with:
+          repository: Harcsa1969/onefate-web
+          path: _alap
+      - name: Tartalom átmásolása (a CNAME, README és .github marad)
+        run: |
+          rsync -a --delete \
+            --exclude='.git/' --exclude='.github/' --exclude='_alap/' \
+            --exclude='CNAME' --exclude='README.md' \
+            _alap/ ./
+          rm -rf _alap
+      - name: Mentés, ha van változás
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nincs változás."
+          else
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Tükör frissítése az onefatemetal.com-ról"
+            git push
+          fi
