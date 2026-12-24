@@ -30,12 +30,15 @@ a{display:inline-block;padding:14px 24px;border-radius:999px;background:#c4161c;
 <p>Christmas Miracle 2026 · <span dir="auto">Um conto de Dickens</span></p>
 <a href="https://www.youtube.com/watch?v=JJ8v2WgaNTc">▶ Abrir no YouTube</a>
 <script>
-// Once the captions module is ready, switch it to this page's language if the video has it.
+// While the video plays: show subtitles in this page's language if the video has them, otherwise none.
 var done=false;
-function onYouTubeIframeAPIReady(){new YT.Player("p",{events:{onApiChange:function(e){
-  if(done)return;var y=e.target,l=y.getOption("captions","tracklist")||[];
-  if(l.some(function(t){return t.languageCode==="pt"})){done=true;y.setOption("captions","track",{languageCode:"pt"})}
-  else if(l.length){done=true;y.unloadModule("captions")}
+function onYouTubeIframeAPIReady(){var y=new YT.Player("p",{events:{onStateChange:function(e){
+  if(e.data!==1||done)return;done=true;y.loadModule("captions");var n=0,i=setInterval(function(){
+    var l=y.getOption("captions","tracklist")||[];
+    if(!l.length&&++n<40)return;clearInterval(i);
+    if(l.some(function(t){return t.languageCode==="pt"}))y.setOption("captions","track",{languageCode:"pt"});
+    else y.unloadModule("captions")
+  },250)
 }}})}
 </script>
 <script src="https://www.youtube.com/iframe_api" async></script>
