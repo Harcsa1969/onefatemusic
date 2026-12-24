@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="hu" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="utf-8">
+<title>Áldott, békés karácsonyt! 🎄 ONE FATE</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Kiskarácsony 2026 · Magyar karácsonyi dal">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ONE FATE">
+<meta property="og:url" content="https://onefatemetal.com/karacsony/hu/">
+<meta property="og:title" content="Áldott, békés karácsonyt! 🎄 ONE FATE">
+<meta property="og:description" content="Kiskarácsony 2026 · Magyar karácsonyi dal">
+<meta property="og:image" content="https://onefatemetal.com/karacsony/img/hu.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Áldott, békés karácsonyt!">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://onefatemetal.com/karacsony/img/hu.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:14px 0;background:#3d0710;color:#fff6e4;font-family:Georgia,"Times New Roman",serif;text-align:center}
+h1{margin:0;padding:0 14px;font-size:clamp(26px,7vw,46px);font-weight:400;color:#ffe3a0}p{margin:0;padding:0 14px;font-size:18px}
+.v{position:relative;width:min(100%,calc((100svh - 230px)*16/9));min-width:min(100%,320px);aspect-ratio:16/9;background:#000}.v>*{position:absolute;inset:0;width:100%;height:100%;border:0}
+a{display:inline-block;padding:14px 24px;border-radius:999px;background:#c4161c;color:#fff;font:700 18px/1.2 Arial,sans-serif;text-decoration:none}
+</style>
+</head>
+<body>
+<h1>Áldott, békés karácsonyt!</h1>
+<div class="v"><iframe id="p" src="https://www.youtube.com/embed/P3BwkzGneLk?autoplay=1&amp;playsinline=1&amp;rel=0&amp;cc_load_policy=1&amp;cc_lang_pref=hu&amp;hl=hu&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fonefatemetal.com" title="Kiskarácsony 2026" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<p>Kiskarácsony 2026 · <span dir="auto">Magyar karácsonyi dal</span></p>
+<a href="https://www.youtube.com/watch?v=P3BwkzGneLk">▶ Megnyitás a YouTube-on</a>
+<script>
+// Once the captions module is ready, switch it to this page's language if the video has it.
+var done=false;
+function onYouTubeIframeAPIReady(){new YT.Player("p",{events:{onApiChange:function(e){
+  if(done)return;var y=e.target,l=y.getOption("captions","tracklist")||[];
+  if(l.some(function(t){return t.languageCode==="hu"})){done=true;y.setOption("captions","track",{languageCode:"hu"})}
+  else if(l.length){done=true;y.unloadModule("captions")}
+}}})}
+</script>
+<script src="https://www.youtube.com/iframe_api" async></script>
+</body>
+</html>
